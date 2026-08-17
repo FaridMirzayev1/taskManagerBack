@@ -10,6 +10,7 @@ async function getAllTasks(req, res) {
 }
 
 async function getTaskById(req, res) {
+
   try {
     const [rows] = await db.query(
       "SELECT * FROM tasks WHERE id = ? AND userId = ?",
@@ -69,7 +70,6 @@ async function updateTask(req, res) {
     const updatedPriority = priority !== undefined ? priority : existing.priority;
     const updatedStatus = status !== undefined ? status : existing.status;
     const updatedDueDate = dueDate === "" ? null : dueDate !== undefined ? dueDate : existing.dueDate;
-//  const updatedDueDate = dueDate === "" ? null : 
     await db.query(
       `UPDATE tasks
        SET title = ?, description = ?, priority = ?, status = ?, dueDate = ?
