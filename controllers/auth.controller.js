@@ -30,7 +30,7 @@ async function register(req, res) {
     }
     const [existingRows] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
     if (existingRows.length > 0) {
-      return res.status(409).json({ message: "Bu email artıq qeydiyyatdan keçib" });
+      return res.status(400).json({ message: "Bu email artıq qeydiyyatdan keçib" });
     }
     const hashedPassword  = await bcrypt.hash(password, SALT_ROUNDS);
 
@@ -154,7 +154,6 @@ async function googleSignIn(req, res) {
 
     if (isNewUser) {
       try {
-        // Optional welcome email behavior kept non-blocking for user creation.
       } catch (emailError) {
         console.error("Google welcome email error:", emailError);
       }
